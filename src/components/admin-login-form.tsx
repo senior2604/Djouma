@@ -1,0 +1,7 @@
+"use client";
+import { useState, type FormEvent } from "react";
+export function AdminLoginForm() {
+ const [error,setError]=useState("");const [busy,setBusy]=useState(false);
+ async function submit(event:FormEvent<HTMLFormElement>){event.preventDefault();setError("");setBusy(true);const data=new FormData(event.currentTarget);try{const response=await fetch("/api/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:data.get("email"),password:data.get("password")})});const result=await response.json();if(!response.ok){setError(result.error??"Connexion impossible.");setBusy(false);return}window.location.assign("/admin")}catch{setError("Le serveur local ne répond pas. Vérifiez que npm run dev fonctionne.");setBusy(false)}}
+ return <div className="admin-login-wrap"><form className="admin-login-card" onSubmit={submit}><div className="admin-login-mark">D</div><p className="eyebrow">ESPACE ADMINISTRATEUR · LOCAL</p><h1>Connexion</h1><p>Connectez-vous au tableau de bord de démonstration.</p><label>Adresse e-mail<input name="email" type="email" autoComplete="username" required placeholder="admin@djoumma.local"/></label><label>Mot de passe<input name="password" type="password" autoComplete="current-password" required/></label>{error&&<p className="admin-login-error" role="alert">{error}</p>}<button className="btn orange" disabled={busy}>{busy?"Connexion…":"Se connecter　→"}</button><small>Compte de démonstration local uniquement. Aucun compte Supabase n’est connecté.</small></form></div>
+}
