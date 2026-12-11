@@ -1,0 +1,5 @@
+import { PublicFooter, PublicHeader } from "@/components/site-shell";
+
+export default function ConnectionInfoPage() {
+  return <><PublicHeader/><main><section className="page-title-band"><p className="eyebrow">DJOUMMA · FONCTIONNEMENT V1</p><h1>Connexion par lien sécurisé</h1><p>Les comptes candidat et recruteur avec mot de passe ne font pas partie de la V1.</p></section><section className="account-v1-grid"><article className="account-v1-card"><p className="eyebrow">CANDIDAT</p><h2>Aucun compte requis</h2><p>Retrouvez une offre et postulez directement avec vos coordonnées et votre CV.</p><a className="btn outline" href="/offres">Voir les offres　→</a></article><article className="account-v1-card"><p className="eyebrow">ENTREPRISE</p><h2>Ouvrez votre lien recruteur</h2><p>Après vérification de l’adresse e-mail, le lien privé reçu permet d’accéder aux offres et candidatures de votre entreprise.</p><a className="btn orange" href="/publier-une-offre">Déposer une offre　→</a></article></section></main><PublicFooter/></>;
+}

@@ -1,0 +1,6 @@
+import { PublicFooter, PublicHeader } from "@/components/site-shell";
+export default async function VerifyOfferEmailPage({ searchParams }: { searchParams: Promise<{ token?: string }> }) {
+  const { token = "" } = await searchParams;
+  const valid = /^[A-Za-z0-9_-]{40,60}$/.test(token);
+  return <><PublicHeader active="/entreprises"/><main><section className="page-title-band"><p className="eyebrow">ESPACE ENTREPRISE</p><h1>Confirmez votre adresse e-mail</h1><p>Cette étape confirme que vous pouvez recevoir les messages à cette adresse.</p></section><section className="offer-confirmation"><div className="offer-confirmation-icon">✉</div>{valid?<><h2>Confirmer le dépôt de votre offre</h2><p>Après confirmation, l’équipe DJOUMMA vérifiera l’entreprise et examinera l’annonce. Elle ne sera publiée qu’après validation.</p><form action="/api/jobs/verify" method="post"><input type="hidden" name="token" value={token}/><button className="btn orange" type="submit">Confirmer mon adresse e-mail　→</button></form></>:<><h2>Lien de vérification invalide</h2><p>Le lien est incomplet. Reprenez le dépôt de votre offre ou contactez l’équipe DJOUMMA.</p><a className="btn outline" href="/publier-une-offre">Retour au dépôt</a></>}</section></main><PublicFooter/></>;
+}

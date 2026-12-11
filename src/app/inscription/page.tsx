@@ -1,0 +1,5 @@
+import { PublicFooter, PublicHeader } from "@/components/site-shell";
+
+export default function RegistrationInfoPage() {
+  return <><PublicHeader/><main><section className="page-title-band"><p className="eyebrow">DJOUMMA · FONCTIONNEMENT V1</p><h1>Pas de compte à créer</h1><p>En V1, les candidats postulent sans compte et les entreprises suivent leurs annonces grâce à un lien sécurisé.</p></section><section className="account-v1-grid"><article className="account-v1-card"><p className="eyebrow">CANDIDAT</p><h2>Postulez simplement</h2><p>Consultez les offres et envoyez votre candidature sans créer de compte.</p><a className="btn outline" href="/offres">Voir les offres　→</a></article><article className="account-v1-card"><p className="eyebrow">ENTREPRISE</p><h2>Publiez une offre</h2><p>Votre entreprise est enregistrée avec son e-mail professionnel. Après vérification, un lien privé permet de suivre ses offres et candidatures.</p><a className="btn orange" href="/publier-une-offre">Déposer une offre　→</a></article></section></main><PublicFooter/></>;
+}

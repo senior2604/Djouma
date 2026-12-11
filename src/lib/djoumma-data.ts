@@ -3,6 +3,7 @@ export type Job = {
   city: string; contract: "CDI" | "CDD" | "Stage" | "Freelance";
   salaryMin: number; salaryMax: number; salaryBasis: "Net" | "Brut";
   publishedAt: string; status: "published" | "pending" | "expired";
+  description?: string; requirements?: string; benefits?: string; jobType?: "emploi" | "stage"; deadline?: string;
 };
 
 export type Company = { id: string; name: string; city: string; sector: string; verified: boolean };
