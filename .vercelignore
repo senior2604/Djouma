@@ -1,7 +1,7 @@
 .env*
 !.env.example
 node_modules/
-.next-build/
+.next-build/cache/
 .next-dev/
 .next-dev-stale*/
 .vercel/
