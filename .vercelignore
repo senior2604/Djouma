@@ -1,0 +1,11 @@
+.env*
+!.env.example
+node_modules/
+.next/
+.next-build/
+.next-dev/
+.next-dev-stale*/
+.next*/
+.vercel/
+.git/
+*.tsbuildinfo
